@@ -39,11 +39,11 @@ def count_sides(orders):
     # TODO
     count = {"buy": 0, "sell": 0}
     for ord in orders:
-        side = order["side"]
-        qty = order["qty"]
+        side = ord["side"]
+        qty = ord["qty"]
         count[side] = count[side] + qty
 
-return count
+    return count
 
 
 def best_quotes(bids, asks):
@@ -65,7 +65,7 @@ def best_quotes(bids, asks):
     else:
         best_ask = None
 
-return (best_bid, best_ask)
+    return (best_bid, best_ask)
     
 
 def clean_prices(raw):
@@ -127,12 +127,10 @@ def big_moves(prices, threshold):
     Hint: np.diff, np.abs, then a boolean mask with np.where. Mind the off-by-one!
     """
     # TODO
-   new = np.diff(prices)
-   mask = np.abs(new) > threshold
-   new2 = np.where(mask)[0]
-
-return new2 + 1
-
+    new = np.diff(prices)
+    mask = np.abs(new) > threshold
+    new2 = np.where(mask)[0]
+    return (new2 + 1)
 
 def normalize(x):
     """Subtract the mean and divide by the standard deviation (use np.std).
@@ -145,7 +143,7 @@ def normalize(x):
     std = np.std(x)
     finale = (x-mean)/std
 
-return finale
+    return finale
 
 
 def max_drawdown(pnl):
@@ -160,8 +158,8 @@ def max_drawdown(pnl):
     perm = 0
     peak=pnl[0]
     for num in range(1, len(pnl)):
-        peak = max(peak, pnl[i])
-        drawdown=peak-pnl[i]
+        peak = max(peak, pnl[num])
+        drawdown=peak-pnl[num]
         perm=max(perm, drawdown)
 
-return perm
+    return perm
